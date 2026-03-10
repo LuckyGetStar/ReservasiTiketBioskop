@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CinemaX - Aplikasi Pemesanan Tiket</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div id="app" class="max-w-6xl mx-auto">
+
+<!-- HEADER -->
+
+<header class="flex justify-between items-center mb-10">
+
+<div>
+<h1 class="logo text-3xl font-extrabold tracking-tighter">
+CINEMA<span class="text-white">X</span>
+</h1>
+
+<p class="text-slate-400 text-sm">
+Pesan tiket bioskop jadi lebih mudah
+</p>
+</div>
+
+<button onclick="showHistory()"
+class="bg-slate-800 px-4 py-2 rounded-xl font-bold hover:bg-slate-700">
+
+Riwayat Tiket
+
+</button>
+
+</header>
+
+
+<!-- VIEW KATALOG FILM -->
+
+<section id="movie-view">
+
+<h2 class="text-2xl font-bold mb-8">
+Sedang Tayang
+</h2>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
+id="movie-list">
+</div>
+
+</section>
+
+
+<!-- VIEW BOOKING -->
+
+<section id="booking-view" class="hidden animate-fade-in">
+
+<button onclick="showMovies()"
+class="mb-8 text-slate-400 hover:text-white transition-all flex items-center gap-2">
+
+← Kembali ke Katalog
+
+</button>
+
+<div class="grid lg:grid-cols-3 gap-12">
+
+<!-- AREA KURSI -->
+
+<div class="lg:col-span-2">
+
+<div class="screen-bar"></div>
+
+<p class="screen-text mb-12">
+LAYAR UTAMA STUDIO
+</p>
+
+<select id="showtime"
+class="bg-slate-800 text-white px-3 py-2 rounded-lg mb-8">
+
+<option value="13.00">13.00</option>
+<option value="16.00">16.00</option>
+<option value="18.00">18.00</option>
+
+</select>
+
+<div id="seat-grid"
+class="flex flex-col gap-3 items-center">
+</div>
+
+</div>
+
+
+<!-- PANEL KANAN -->
+
+<div class="glass p-8 rounded-3xl h-fit sticky top-10">
+
+<h3 id="summary-title"
+class="text-xl font-bold mb-1">
+Judul Film
+</h3>
+
+<p id="summary-genre"
+class="text-blue-400 text-sm mb-2">
+Genre
+</p>
+
+<p id="summary-duration"
+class="text-slate-400 text-xs mb-6">
+Durasi
+</p>
+
+<hr class="border-slate-700 mb-6">
+
+<div class="flex justify-between mb-3">
+
+<span>Kursi Anda</span>
+
+<span id="summary-seats">-</span>
+
+</div>
+
+<div class="flex justify-between mb-8">
+
+<span>Total</span>
+
+<span id="summary-total">Rp 0</span>
+
+</div>
+
+<button onclick="checkout()"
+id="btn-checkout"
+disabled
+class="checkout-btn">
+
+Konfirmasi Pembayaran
+
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- VIEW SUKSES / TIKET -->
+
+<section id="success-view"
+class="hidden text-center py-10 animate-fade-in">
+
+<div class="success-icon mb-4">✓</div>
+
+<h2 class="text-4xl font-black mb-2">
+Pembayaran Berhasil!
+</h2>
+
+<p class="text-slate-400 mb-10">
+Simpan e-ticket Anda untuk ditunjukkan di pintu masuk.
+</p>
+
+<div id="ticket-printable"
+class="bg-white text-slate-900 p-8 rounded-3xl max-w-sm mx-auto shadow-2xl text-left border-t-[12px] border-blue-600 relative">
+
+<div class="flex justify-between items-start mb-6">
+
+<div>
+
+<h4 class="text-[10px] font-black text-blue-600 uppercase tracking-tighter">
+CINEMAX E-TICKET
+</h4>
+
+<h3 id="ticket-movie-title"
+class="text-2xl font-black leading-tight mt-1 uppercase">
+
+TITLE
+
+</h3>
+
+</div>
+
+<span class="text-[10px] bg-blue-100 text-blue-700 px-2 py-1 rounded-lg font-bold">
+PREMIUM
+</span>
+
+</div>
+
+<div class="grid grid-cols-2 gap-y-6 mb-8">
+
+<div>
+<p class="text-[9px] text-slate-400 uppercase font-bold">Tanggal</p>
+<p id="ticket-date" class="font-extrabold text-sm"></p>
+</div>
+
+<div>
+<p class="text-[9px] text-slate-400 uppercase font-bold">Waktu</p>
+<p id="ticket-time" class="font-extrabold text-sm"></p>
+</div>
+
+<div>
+<p class="text-[9px] text-slate-400 uppercase font-bold">Studio</p>
+<p class="font-extrabold text-sm">Studio 01</p>
+</div>
+
+<div>
+<p class="text-[9px] text-slate-400 uppercase font-bold">Kursi</p>
+<p id="ticket-seats"
+class="font-extrabold text-sm text-blue-600 uppercase">
+--
+</p>
+</div>
+
+</div>
+
+<div class="border-t-2 border-dashed border-slate-200 pt-6 flex justify-between items-center">
+
+<div>
+
+<div class="w-32 h-10 bg-slate-900 rounded-sm mb-1"></div>
+
+<p id="ticket-code"
+class="text-[8px] font-mono tracking-widest text-center uppercase">
+
+CX-000000000
+
+</p>
+
+</div>
+
+<p class="text-[9px] text-slate-400 italic font-medium w-20 leading-tight">
+Bawa tiket ini ke studio pilihan anda.
+</p>
+
+</div>
+
+</div>
+
+<div class="mt-12 flex flex-col sm:flex-row gap-4 justify-center">
+
+<button onclick="printTicket()"
+class="px-10 py-4 bg-blue-600 hover:bg-blue-500 rounded-2xl font-bold">
+
+🖨️ Simpan ke PDF / Print
+
+</button>
+
+<button onclick="location.reload()"
+class="px-10 py-4 bg-slate-800 hover:bg-slate-700 rounded-2xl font-bold">
+
+Pesan Lagi
+
+</button>
+
+</div>
+
+</section>
+
+
+<!-- VIEW RIWAYAT -->
+
+<section id="history-view" class="hidden max-w-4xl mx-auto">
+
+<button onclick="showMovies()"
+class="mb-8 text-slate-400 hover:text-white">
+
+← Kembali
+
+</button>
+
+<h2 class="text-3xl font-bold mb-8">
+Riwayat Pembelian Tiket
+</h2>
+
+<div id="history-list"
+class="space-y-4">
+</div>
+
+</section>
+
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
